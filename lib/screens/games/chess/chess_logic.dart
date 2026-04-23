@@ -125,24 +125,24 @@ class ChessLogic {
     }
     if (kingPos == -1) return false; // Should not happen
 
-    List<Move> oppMoves = _getAllPseudoLegalMoves(opponent(color));
+    List<Move> oppMoves = _getAllPseudoLegalMoves(opponent(color), ignoreCastling: true);
     for (var m in oppMoves) {
       if (m.to == kingPos) return true;
     }
     return false;
   }
 
-  List<Move> _getAllPseudoLegalMoves(PieceColor color) {
+  List<Move> _getAllPseudoLegalMoves(PieceColor color, {bool ignoreCastling = false}) {
     List<Move> moves = [];
     for (int i = 0; i < 64; i++) {
       if (board[i] != null && board[i]!.color == color) {
-        moves.addAll(_getPseudoLegalMovesForPiece(i));
+        moves.addAll(_getPseudoLegalMovesForPiece(i, ignoreCastling: ignoreCastling));
       }
     }
     return moves;
   }
 
-  List<Move> _getPseudoLegalMovesForPiece(int index) {
+  List<Move> _getPseudoLegalMovesForPiece(int index, {bool ignoreCastling = false}) {
     List<Move> moves = [];
     Piece piece = board[index]!;
     int r = index ~/ 8;
@@ -221,7 +221,7 @@ class ChessLogic {
         addMoves(-1, 0, false); addMoves(1, 0, false); addMoves(0, -1, false); addMoves(0, 1, false);
         
         // Castling (simplified: ignoring check tests for intermediate squares to save compute)
-        if (!piece.hasMoved && !isInCheck(piece.color)) {
+        if (!ignoreCastling && !piece.hasMoved && !isInCheck(piece.color)) {
            // Kingside
            if (board[index + 1] == null && board[index + 2] == null) {
               if (board[index + 3]?.type == PieceType.rook && board[index + 3]!.hasMoved == false) {

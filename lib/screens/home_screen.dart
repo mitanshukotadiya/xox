@@ -12,6 +12,8 @@ import '../screens/games/eight_ball_pool/eight_ball_pool_screen.dart';
 import '../screens/games/ludo/ludo_screen.dart';
 import '../screens/games/carrom/carrom_screen.dart';
 import '../screens/games/chess/chess_screen.dart';
+import '../screens/games/crazy_knife/crazy_knife_screen.dart';
+import '../screens/games/block_puzzle/block_puzzle_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -116,13 +118,17 @@ class HomeScreen extends StatelessWidget {
                         title: GameConstants.crazyKnife,
                         icon: Icons.kitchen, // Placeholder for knife
                         neonColor: AppColors.neonPink,
-                        onTap: () => _navigateToGame(context, '/crazy_knife'),
+                        onTap: () {
+                          Navigator.push(context, MaterialPageRoute(builder: (_) => CrazyKnifeScreen()));
+                        },
                       ),
                       GameCard(
                         title: GameConstants.blockPuzzle,
                         icon: Icons.dashboard,
                         neonColor: AppColors.neonGreen,
-                        onTap: () => _navigateToGame(context, '/block_puzzle'),
+                        onTap: () {
+                          Navigator.push(context, MaterialPageRoute(builder: (_) => const BlockPuzzleScreen()));
+                        },
                       ),
                     ],
                   ),
